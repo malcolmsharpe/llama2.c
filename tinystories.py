@@ -168,7 +168,8 @@ def pretokenize(vocab_size):
     # process all the shards in a process pool
     fun = partial(process_shard, vocab_size=vocab_size)
     with ProcessPoolExecutor() as executor:
-        executor.map(fun, enumerate(shard_filenames))
+        for _ in executor.map(fun, enumerate(shard_filenames)):
+            pass
     print("Done.")
 
 
